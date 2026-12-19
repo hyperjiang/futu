@@ -470,14 +470,19 @@ func (client *Client) infiniteRead() {
 }
 
 func (client *Client) initConnect() (*initconnect.S2C, error) {
+	c2s := &initconnect.C2S{
+		ClientVer:           proto.Int32(ClientVersion),
+		ClientID:            proto.String(client.ID),
+		RecvNotify:          proto.Bool(client.RecvNotify),
+		PacketEncAlgo:       proto.Int32(int32(*common.PacketEncAlgo_PacketEncAlgo_AES_CBC.Enum())),
+		ProgrammingLanguage: proto.String("Go"),
+	}
+	if client.Token != "" {
+		c2s.Token = proto.String(client.Token)
+	}
+
 	req := &initconnect.Request{
-		C2S: &initconnect.C2S{
-			ClientVer:           proto.Int32(ClientVersion),
-			ClientID:            proto.String(client.ID),
-			RecvNotify:          proto.Bool(client.RecvNotify),
-			PacketEncAlgo:       proto.Int32(int32(*common.PacketEncAlgo_PacketEncAlgo_AES_CBC.Enum())),
-			ProgrammingLanguage: proto.String("Go"),
-		},
+		C2S: c2s,
 	}
 
 	ch := make(chan *initconnect.Response, 1)

@@ -86,7 +86,8 @@ func (HeatMapPlateType) EnumDescriptor() ([]byte, []int) {
 type SortField int32
 
 const (
-	SortField_SortField_Unknow     SortField = 0
+	SortField_SortField_Unknown    SortField = 0
+	SortField_SortField_Unknow     SortField = 0 //旧拼写保留兼容
 	SortField_SortField_ChangeRate SortField = 1 //涨跌幅
 	SortField_SortField_MarketVal  SortField = 2 //市值
 	SortField_SortField_Turnover   SortField = 3 //成交额
@@ -96,13 +97,15 @@ const (
 // Enum value maps for SortField.
 var (
 	SortField_name = map[int32]string{
-		0: "SortField_Unknow",
+		0: "SortField_Unknown",
+		// Duplicate value: 0: "SortField_Unknow",
 		1: "SortField_ChangeRate",
 		2: "SortField_MarketVal",
 		3: "SortField_Turnover",
 		4: "SortField_Hot",
 	}
 	SortField_value = map[string]int32{
+		"SortField_Unknown":    0,
 		"SortField_Unknow":     0,
 		"SortField_ChangeRate": 1,
 		"SortField_MarketVal":  2,
@@ -594,13 +597,14 @@ const file_Qot_GetHeatMapData_proto_rawDesc = "" +
 	"\x10HeatMapPlateType\x12\x1d\n" +
 	"\x19HeatMapPlateType_Industry\x10\x00\x12\x1c\n" +
 	"\x18HeatMapPlateType_Concept\x10\x01\x12\x1a\n" +
-	"\x16HeatMapPlateType_Theme\x10\x02*\x7f\n" +
-	"\tSortField\x12\x14\n" +
+	"\x16HeatMapPlateType_Theme\x10\x02*\x9a\x01\n" +
+	"\tSortField\x12\x15\n" +
+	"\x11SortField_Unknown\x10\x00\x12\x14\n" +
 	"\x10SortField_Unknow\x10\x00\x12\x18\n" +
 	"\x14SortField_ChangeRate\x10\x01\x12\x17\n" +
 	"\x13SortField_MarketVal\x10\x02\x12\x16\n" +
 	"\x12SortField_Turnover\x10\x03\x12\x11\n" +
-	"\rSortField_Hot\x10\x04BF\n" +
+	"\rSortField_Hot\x10\x04\x1a\x02\x10\x01BF\n" +
 	"\x13com.futu.openapi.pbZ/github.com/hyperjiang/futu/pb/qotgetheatmapdata"
 
 var (

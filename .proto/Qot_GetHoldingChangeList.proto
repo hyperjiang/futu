@@ -6,11 +6,14 @@ option go_package = "github.com/hyperjiang/futu/pb/qotgetholdingchangelist";
 import "Common.proto";
 import "Qot_Common.proto";
 
+// 注意：该接口（协议 3208）已于 2020-12-21 停止服务，当前只会返回错误，
+// 以下为原有协议结构，仅作字段参考。
+
 message C2S
 {
 	required Qot_Common.Security security = 1; //股票
 	required int32 holderCategory = 2; //持有者类别（1机构、2基金、3高管）
-	//以下是发布时间筛选，不传返回所有数据，传了返回发布时间属于开始时间到结束时间段内的数据
+	//以下是发布时间筛选条件，为原有设计语义
 	optional string beginTime = 3; //开始时间，严格按YYYY-MM-DD HH:MM:SS或YYYY-MM-DD HH:MM:SS.MS格式传
 	optional string endTime = 4; //结束时间，严格按YYYY-MM-DD HH:MM:SS或YYYY-MM-DD HH:MM:SS.MS格式传
 	optional Qot_Common.QotHeader header = 100; //行情公共参数头
@@ -19,7 +22,7 @@ message C2S
 message S2C
 {
     required Qot_Common.Security security = 1; //股票
-	repeated Qot_Common.ShareHoldingChange holdingChangeList = 2; //对应类别的持股变化列表（最多返回前100大股东的变化）
+	repeated Qot_Common.ShareHoldingChange holdingChangeList = 2; //对应类别的持股变化列表，为原有协议约定（最多前100大股东的变化）
 }
 
 message Request

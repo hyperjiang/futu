@@ -26,13 +26,13 @@ const (
 
 // 事件合约历史K线拉取
 // 与通用 Qot_RequestHistoryKL 的差异：入参多 klineSource/preSide 方向字段，回包结构为 ECKLine(6字段) + KlineItem.pre_side
-// KLType 仅支持 1Min/60Min/Day
+// KLType 仅支持 1Min/5Min/60Min/Day
 type C2S struct {
 	state         protoimpl.MessageState    `protogen:"open.v1"`
 	Security      *qotcommon.Security       `protobuf:"bytes,1,req,name=security" json:"security,omitempty"`                                       // 合约标的（contract_id 或 sub_contract_id）
 	KlineSource   *qotcommon.EC_KlineSource `protobuf:"varint,2,opt,name=klineSource,enum=Qot_Common.EC_KlineSource" json:"klineSource,omitempty"` // K线来源（None/OrderBookYes）；不填当 None（合约级K线），优先级高于 preSide，与实时EC对齐
 	PreSide       *common.PredSide          `protobuf:"varint,3,opt,name=preSide,enum=Common.PredSide" json:"preSide,omitempty"`                   // 方向（Yes/No）；klineSource=None 且入参为合约级标的时生效，默认 Yes
-	KlType        *qotcommon.KLType         `protobuf:"varint,4,req,name=klType,enum=Qot_Common.KLType" json:"klType,omitempty"`                   // 通用K线类型，EC仅支持 1Min/60Min/Day
+	KlType        *qotcommon.KLType         `protobuf:"varint,4,req,name=klType,enum=Qot_Common.KLType" json:"klType,omitempty"`                   // 通用K线类型，EC仅支持 1Min/5Min/60Min/Day
 	BeginTime     *string                   `protobuf:"bytes,5,req,name=beginTime" json:"beginTime,omitempty"`                                     // 开始时间字符串
 	EndTime       *string                   `protobuf:"bytes,6,req,name=endTime" json:"endTime,omitempty"`                                         // 结束时间字符串
 	MaxAckKLNum   *int32                    `protobuf:"varint,7,opt,name=maxAckKLNum" json:"maxAckKLNum,omitempty"`                                // 最多返回K线根数，如果未指定表示不限制

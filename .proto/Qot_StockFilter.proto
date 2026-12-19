@@ -307,7 +307,7 @@ message C2S
 {
 	required int32 begin = 1; // 数据起始点
 	required int32 num =  2;  // 请求数据个数，最大200
-	required int32 market= 3; // Qot_Common::QotMarket股票市场，支持沪股和深股，且沪股和深股不做区分都代表A股市场。
+	required int32 market= 3; // Qot_Common::QotMarket股票市场，支持HK/US/SH/SZ/SG/MY/JP；沪股和深股不做区分，任一值都查询沪深合并的A股列表。
 	// 以下为筛选条件，可选字段，不填表示不过滤
 	optional Qot_Common.Security plate = 4; // 板块
 	repeated BaseFilter baseFilterList = 5; // 简单指标过滤器

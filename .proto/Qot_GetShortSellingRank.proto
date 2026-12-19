@@ -35,7 +35,7 @@ message C2S {
     optional int32 sortField = 2;          // ShortSellingSortField, 排序字段, 默认卖空变化量
     optional int32 sortDir = 3;            // SortDir, 排序方向, 默认降序
     optional int32 offset = 4;             // 起始位置, 默认0
-    optional int32 count = 5;              // 返回数量 [1,200], 默认50
+    optional int32 count = 5;              // 返回数量 [1,35], 默认10
     repeated Qot_Common.Security plateList = 6;  // 行业板块列表, 空=全部
 }
 

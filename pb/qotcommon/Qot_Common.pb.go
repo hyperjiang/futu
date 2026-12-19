@@ -546,18 +546,21 @@ const (
 	QotMarketState_QotMarketState_FutureBreak      QotMarketState = 24 // 期货中盘休息
 	QotMarketState_QotMarketState_FutureBreakOver  QotMarketState = 25 // 期货休息后开盘
 	QotMarketState_QotMarketState_FutureClose      QotMarketState = 26 // 期货收盘
-	//科创板新增状态
-	QotMarketState_QotMarketState_StibAfterHoursWait  QotMarketState = 27 // 科创板的盘后撮合时段（已废弃）
-	QotMarketState_QotMarketState_StibAfterHoursBegin QotMarketState = 28 // 科创板的盘后交易开始（已废弃）
-	QotMarketState_QotMarketState_StibAfterHoursEnd   QotMarketState = 29 // 科创板的盘后交易结束（已废弃）
-	QotMarketState_QotMarketState_CLOSE_AUCTION       QotMarketState = 30 // 收市竞价
-	QotMarketState_QotMarketState_AFTERNOON_END       QotMarketState = 31 // 已收盘
-	QotMarketState_QotMarketState_NIGHT               QotMarketState = 32 // 交易中
-	QotMarketState_QotMarketState_OVERNIGHT_BEGIN     QotMarketState = 33 // 夜盘开始
-	QotMarketState_QotMarketState_OVERNIGHT_END       QotMarketState = 34 // 夜盘结束
-	QotMarketState_QotMarketState_TRADE_AT_LAST       QotMarketState = 35 // 收盘前成交（在交易时间表内）
-	QotMarketState_QotMarketState_TRADE_AUCTION       QotMarketState = 36 // 收盘前的竞价 （在交易时间表内）
-	QotMarketState_QotMarketState_OVERNIGHT           QotMarketState = 37 // 美股夜盘交易时段
+	//A股盘后固定价格交易状态（上交所A股/ETF、深交所A股及存托凭证/ETF 适用；B股、债券、指数、REITs/LOF、封闭式基金不适用）
+	QotMarketState_QotMarketState_StibAfterHoursWait    QotMarketState = 27 // 旧名保留兼容；A股盘后撮合等待（15:00-15:05）
+	QotMarketState_QotMarketState_AShareAfterHoursWait  QotMarketState = 27 // A股盘后撮合等待（15:00-15:05）
+	QotMarketState_QotMarketState_StibAfterHoursBegin   QotMarketState = 28 // 旧名保留兼容；A股盘后固定价格交易开始（15:05-15:30）
+	QotMarketState_QotMarketState_AShareAfterHoursBegin QotMarketState = 28 // A股盘后固定价格交易开始（15:05-15:30）
+	QotMarketState_QotMarketState_StibAfterHoursEnd     QotMarketState = 29 // 旧名保留兼容；A股盘后固定价格交易结束（15:30之后）
+	QotMarketState_QotMarketState_AShareAfterHoursEnd   QotMarketState = 29 // A股盘后固定价格交易结束（15:30之后）
+	QotMarketState_QotMarketState_CLOSE_AUCTION         QotMarketState = 30 // 收市竞价
+	QotMarketState_QotMarketState_AFTERNOON_END         QotMarketState = 31 // 已收盘
+	QotMarketState_QotMarketState_NIGHT                 QotMarketState = 32 // 交易中
+	QotMarketState_QotMarketState_OVERNIGHT_BEGIN       QotMarketState = 33 // 夜盘开始
+	QotMarketState_QotMarketState_OVERNIGHT_END         QotMarketState = 34 // 夜盘结束
+	QotMarketState_QotMarketState_TRADE_AT_LAST         QotMarketState = 35 // 收盘前成交（在交易时间表内）
+	QotMarketState_QotMarketState_TRADE_AUCTION         QotMarketState = 36 // 收盘前的竞价 （在交易时间表内）
+	QotMarketState_QotMarketState_OVERNIGHT             QotMarketState = 37 // 美股夜盘交易时段
 )
 
 // Enum value maps for QotMarketState.
@@ -590,8 +593,11 @@ var (
 		25: "QotMarketState_FutureBreakOver",
 		26: "QotMarketState_FutureClose",
 		27: "QotMarketState_StibAfterHoursWait",
+		// Duplicate value: 27: "QotMarketState_AShareAfterHoursWait",
 		28: "QotMarketState_StibAfterHoursBegin",
+		// Duplicate value: 28: "QotMarketState_AShareAfterHoursBegin",
 		29: "QotMarketState_StibAfterHoursEnd",
+		// Duplicate value: 29: "QotMarketState_AShareAfterHoursEnd",
 		30: "QotMarketState_CLOSE_AUCTION",
 		31: "QotMarketState_AFTERNOON_END",
 		32: "QotMarketState_NIGHT",
@@ -602,43 +608,46 @@ var (
 		37: "QotMarketState_OVERNIGHT",
 	}
 	QotMarketState_value = map[string]int32{
-		"QotMarketState_None":                 0,
-		"QotMarketState_Auction":              1,
-		"QotMarketState_WaitingOpen":          2,
-		"QotMarketState_Morning":              3,
-		"QotMarketState_Rest":                 4,
-		"QotMarketState_Afternoon":            5,
-		"QotMarketState_Closed":               6,
-		"QotMarketState_PreMarketBegin":       8,
-		"QotMarketState_PreMarketEnd":         9,
-		"QotMarketState_AfterHoursBegin":      10,
-		"QotMarketState_AfterHoursEnd":        11,
-		"QotMarketState_FUTU_SWITCH_DATE":     12,
-		"QotMarketState_NightOpen":            13,
-		"QotMarketState_NightEnd":             14,
-		"QotMarketState_FutureDayOpen":        15,
-		"QotMarketState_FutureDayBreak":       16,
-		"QotMarketState_FutureDayClose":       17,
-		"QotMarketState_FutureDayWaitForOpen": 18,
-		"QotMarketState_HkCas":                19,
-		"QotMarketState_FutureNightWait":      20,
-		"QotMarketState_FutureAfternoon":      21,
-		"QotMarketState_FutureSwitchDate":     22,
-		"QotMarketState_FutureOpen":           23,
-		"QotMarketState_FutureBreak":          24,
-		"QotMarketState_FutureBreakOver":      25,
-		"QotMarketState_FutureClose":          26,
-		"QotMarketState_StibAfterHoursWait":   27,
-		"QotMarketState_StibAfterHoursBegin":  28,
-		"QotMarketState_StibAfterHoursEnd":    29,
-		"QotMarketState_CLOSE_AUCTION":        30,
-		"QotMarketState_AFTERNOON_END":        31,
-		"QotMarketState_NIGHT":                32,
-		"QotMarketState_OVERNIGHT_BEGIN":      33,
-		"QotMarketState_OVERNIGHT_END":        34,
-		"QotMarketState_TRADE_AT_LAST":        35,
-		"QotMarketState_TRADE_AUCTION":        36,
-		"QotMarketState_OVERNIGHT":            37,
+		"QotMarketState_None":                  0,
+		"QotMarketState_Auction":               1,
+		"QotMarketState_WaitingOpen":           2,
+		"QotMarketState_Morning":               3,
+		"QotMarketState_Rest":                  4,
+		"QotMarketState_Afternoon":             5,
+		"QotMarketState_Closed":                6,
+		"QotMarketState_PreMarketBegin":        8,
+		"QotMarketState_PreMarketEnd":          9,
+		"QotMarketState_AfterHoursBegin":       10,
+		"QotMarketState_AfterHoursEnd":         11,
+		"QotMarketState_FUTU_SWITCH_DATE":      12,
+		"QotMarketState_NightOpen":             13,
+		"QotMarketState_NightEnd":              14,
+		"QotMarketState_FutureDayOpen":         15,
+		"QotMarketState_FutureDayBreak":        16,
+		"QotMarketState_FutureDayClose":        17,
+		"QotMarketState_FutureDayWaitForOpen":  18,
+		"QotMarketState_HkCas":                 19,
+		"QotMarketState_FutureNightWait":       20,
+		"QotMarketState_FutureAfternoon":       21,
+		"QotMarketState_FutureSwitchDate":      22,
+		"QotMarketState_FutureOpen":            23,
+		"QotMarketState_FutureBreak":           24,
+		"QotMarketState_FutureBreakOver":       25,
+		"QotMarketState_FutureClose":           26,
+		"QotMarketState_StibAfterHoursWait":    27,
+		"QotMarketState_AShareAfterHoursWait":  27,
+		"QotMarketState_StibAfterHoursBegin":   28,
+		"QotMarketState_AShareAfterHoursBegin": 28,
+		"QotMarketState_StibAfterHoursEnd":     29,
+		"QotMarketState_AShareAfterHoursEnd":   29,
+		"QotMarketState_CLOSE_AUCTION":         30,
+		"QotMarketState_AFTERNOON_END":         31,
+		"QotMarketState_NIGHT":                 32,
+		"QotMarketState_OVERNIGHT_BEGIN":       33,
+		"QotMarketState_OVERNIGHT_END":         34,
+		"QotMarketState_TRADE_AT_LAST":         35,
+		"QotMarketState_TRADE_AUCTION":         36,
+		"QotMarketState_OVERNIGHT":             37,
 	}
 )
 
@@ -8002,7 +8011,8 @@ const file_Qot_Common_proto_rawDesc = "" +
 	"\x16OptionAreaType_Unknown\x10\x00\x12\x1b\n" +
 	"\x17OptionAreaType_American\x10\x01\x12\x1b\n" +
 	"\x17OptionAreaType_European\x10\x02\x12\x1a\n" +
-	"\x16OptionAreaType_Bermuda\x10\x03*\xd3\t\n" +
+	"\x16OptionAreaType_Bermuda\x10\x03*\xd2\n" +
+	"\n" +
 	"\x0eQotMarketState\x12\x17\n" +
 	"\x13QotMarketState_None\x10\x00\x12\x1a\n" +
 	"\x16QotMarketState_Auction\x10\x01\x12\x1e\n" +
@@ -8031,9 +8041,12 @@ const file_Qot_Common_proto_rawDesc = "" +
 	"\x1aQotMarketState_FutureBreak\x10\x18\x12\"\n" +
 	"\x1eQotMarketState_FutureBreakOver\x10\x19\x12\x1e\n" +
 	"\x1aQotMarketState_FutureClose\x10\x1a\x12%\n" +
-	"!QotMarketState_StibAfterHoursWait\x10\x1b\x12&\n" +
-	"\"QotMarketState_StibAfterHoursBegin\x10\x1c\x12$\n" +
-	" QotMarketState_StibAfterHoursEnd\x10\x1d\x12 \n" +
+	"!QotMarketState_StibAfterHoursWait\x10\x1b\x12'\n" +
+	"#QotMarketState_AShareAfterHoursWait\x10\x1b\x12&\n" +
+	"\"QotMarketState_StibAfterHoursBegin\x10\x1c\x12(\n" +
+	"$QotMarketState_AShareAfterHoursBegin\x10\x1c\x12$\n" +
+	" QotMarketState_StibAfterHoursEnd\x10\x1d\x12&\n" +
+	"\"QotMarketState_AShareAfterHoursEnd\x10\x1d\x12 \n" +
 	"\x1cQotMarketState_CLOSE_AUCTION\x10\x1e\x12 \n" +
 	"\x1cQotMarketState_AFTERNOON_END\x10\x1f\x12\x18\n" +
 	"\x14QotMarketState_NIGHT\x10 \x12\"\n" +
@@ -8041,7 +8054,7 @@ const file_Qot_Common_proto_rawDesc = "" +
 	"\x1cQotMarketState_OVERNIGHT_END\x10\"\x12 \n" +
 	"\x1cQotMarketState_TRADE_AT_LAST\x10#\x12 \n" +
 	"\x1cQotMarketState_TRADE_AUCTION\x10$\x12\x1c\n" +
-	"\x18QotMarketState_OVERNIGHT\x10%*\xac\x02\n" +
+	"\x18QotMarketState_OVERNIGHT\x10%\x1a\x02\x10\x01*\xac\x02\n" +
 	"\x0fTradeDateMarket\x12\x1b\n" +
 	"\x17TradeDateMarket_Unknown\x10\x00\x12\x16\n" +
 	"\x12TradeDateMarket_HK\x10\x01\x12\x16\n" +

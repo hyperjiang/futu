@@ -1615,7 +1615,7 @@ type C2S struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Begin  *int32                 `protobuf:"varint,1,req,name=begin" json:"begin,omitempty"`   // 数据起始点
 	Num    *int32                 `protobuf:"varint,2,req,name=num" json:"num,omitempty"`       // 请求数据个数，最大200
-	Market *int32                 `protobuf:"varint,3,req,name=market" json:"market,omitempty"` // Qot_Common::QotMarket股票市场，支持沪股和深股，且沪股和深股不做区分都代表A股市场。
+	Market *int32                 `protobuf:"varint,3,req,name=market" json:"market,omitempty"` // Qot_Common::QotMarket股票市场，支持HK/US/SH/SZ/SG/MY/JP；沪股和深股不做区分，任一值都查询沪深合并的A股列表。
 	// 以下为筛选条件，可选字段，不填表示不过滤
 	Plate                     *qotcommon.Security      `protobuf:"bytes,4,opt,name=plate" json:"plate,omitempty"`                                         // 板块
 	BaseFilterList            []*BaseFilter            `protobuf:"bytes,5,rep,name=baseFilterList" json:"baseFilterList,omitempty"`                       // 简单指标过滤器

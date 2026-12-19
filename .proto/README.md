@@ -2,7 +2,7 @@
 
 The source files are downloaded from https://openapi.futunn.com/futu-api-doc/quick/demo.html
 
-Current version is `v10.12.7208`
+Current version is `v10.13.7308`
 
 ## How to generate go codes on MacOS
 

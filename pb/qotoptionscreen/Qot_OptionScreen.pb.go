@@ -101,7 +101,8 @@ const (
 	UnderlyingIndicatorType_UnderlyingIndicatorType_Unknown UnderlyingIndicatorType = 0 // 未知
 	// 标的基本信息
 	UnderlyingIndicatorType_UnderlyingIndicatorType_StockList UnderlyingIndicatorType = 101 // 【确切值】指定标的范围(股票ID列表)
-	// ⚠️ 不支持: 后端 option_screener_svc 未实装, 传入会被 OpenD 入口拦截并返回错误
+	// ⚠️ 已废弃: 后端 option_screener_svc 未实装。作 filter/sort 会被入口拒绝并报错,
+	//    作 retrieve 会被静默忽略(不报错, 也不返回板块数据)
 	UnderlyingIndicatorType_UnderlyingIndicatorType_Plate     UnderlyingIndicatorType = 103 // 【已废弃】指定板块, 后端不支持
 	UnderlyingIndicatorType_UnderlyingIndicatorType_IndexList UnderlyingIndicatorType = 106 // 【确切值】指定指数类型
 	// 标的期权统计
@@ -563,7 +564,7 @@ type UnderlyingIndicator struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	IndicatorType  *int32                 `protobuf:"varint,1,req,name=indicatorType" json:"indicatorType,omitempty"`  // UnderlyingIndicatorType
 	IndicatorValue *IndicatorValue        `protobuf:"bytes,2,opt,name=indicatorValue" json:"indicatorValue,omitempty"` // 筛选条件
-	PlateList      []*OptionPlate         `protobuf:"bytes,4,rep,name=plateList" json:"plateList,omitempty"`           // 板块列表, 仅PLATE(103)类型使用
+	PlateList      []*OptionPlate         `protobuf:"bytes,4,rep,name=plateList" json:"plateList,omitempty"`           // 板块列表, 随 PLATE(103) 一并废弃, 后端不再支持
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }

@@ -67,9 +67,11 @@ func (x *C2S) GetChainId() int64 {
 
 type IndustrialChainNode struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	LayerSth      *int64                 `protobuf:"varint,1,opt,name=layerSth" json:"layerSth,omitempty"` // 节点层级(从1开始)
-	Name          *string                `protobuf:"bytes,2,opt,name=name" json:"name,omitempty"`          // 节点名称
-	PlateId       *int64                 `protobuf:"varint,3,opt,name=plateId" json:"plateId,omitempty"`   // 关联板块ID(可选)
+	NodeId        *int64                 `protobuf:"varint,1,opt,name=nodeId" json:"nodeId,omitempty"`             // 节点ID
+	ParentNodeId  *int64                 `protobuf:"varint,2,opt,name=parentNodeId" json:"parentNodeId,omitempty"` // 父节点ID (根节点为0)
+	LayerSth      *int64                 `protobuf:"varint,3,opt,name=layerSth" json:"layerSth,omitempty"`         // 节点层级(从1开始)
+	Name          *string                `protobuf:"bytes,4,opt,name=name" json:"name,omitempty"`                  // 节点名称
+	PlateId       *int64                 `protobuf:"varint,5,opt,name=plateId" json:"plateId,omitempty"`           // 关联板块ID(可选)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -102,6 +104,20 @@ func (x *IndustrialChainNode) ProtoReflect() protoreflect.Message {
 // Deprecated: Use IndustrialChainNode.ProtoReflect.Descriptor instead.
 func (*IndustrialChainNode) Descriptor() ([]byte, []int) {
 	return file_Qot_GetIndustrialChainDetail_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *IndustrialChainNode) GetNodeId() int64 {
+	if x != nil && x.NodeId != nil {
+		return *x.NodeId
+	}
+	return 0
+}
+
+func (x *IndustrialChainNode) GetParentNodeId() int64 {
+	if x != nil && x.ParentNodeId != nil {
+		return *x.ParentNodeId
+	}
+	return 0
 }
 
 func (x *IndustrialChainNode) GetLayerSth() int64 {
@@ -376,11 +392,13 @@ const file_Qot_GetIndustrialChainDetail_proto_rawDesc = "" +
 	"\n" +
 	"\"Qot_GetIndustrialChainDetail.proto\x12\x1cQot_GetIndustrialChainDetail\"\x1f\n" +
 	"\x03C2S\x12\x18\n" +
-	"\achainId\x18\x01 \x02(\x03R\achainId\"_\n" +
-	"\x13IndustrialChainNode\x12\x1a\n" +
-	"\blayerSth\x18\x01 \x01(\x03R\blayerSth\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
-	"\aplateId\x18\x03 \x01(\x03R\aplateId\"9\n" +
+	"\achainId\x18\x01 \x02(\x03R\achainId\"\x9b\x01\n" +
+	"\x13IndustrialChainNode\x12\x16\n" +
+	"\x06nodeId\x18\x01 \x01(\x03R\x06nodeId\x12\"\n" +
+	"\fparentNodeId\x18\x02 \x01(\x03R\fparentNodeId\x12\x1a\n" +
+	"\blayerSth\x18\x03 \x01(\x03R\blayerSth\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x12\x18\n" +
+	"\aplateId\x18\x05 \x01(\x03R\aplateId\"9\n" +
 	"\x0fInformationLink\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12\x10\n" +
 	"\x03url\x18\x02 \x01(\tR\x03url\"\xf9\x01\n" +

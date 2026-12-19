@@ -25,13 +25,16 @@ enum CycleType {
 
 // 排序字段
 enum SortField {
-    SortField_Unknown = 0;              // 默认(持仓数量)
-    SortField_Shares = 1;              // 持仓数量
-    SortField_WeightChange = 2;         // 占比变动
-    SortField_SharesChange = 3;         // 持仓变动
-    SortField_MarketValue = 4;          // 市值
-    SortField_Weight = 5;               // ETF占比
-    SortField_Date = 6;                 // 日期
+    option allow_alias = true;
+    SortField_Shares = 0;               // 持仓数量(默认)
+    SortField_WeightChange = 1;         // 占比变动
+    SortField_SharesChange = 2;         // 持仓变动
+    SortField_MarketValue = 3;          // 市值
+    SortField_Weight = 4;               // ETF占比
+    //旧名保留兼容：等同 SortField_Shares，服务端按持仓数量处理
+    SortField_Unknown = 0;
+    //旧名保留兼容：协议中已无对应排序，服务端按默认处理
+    SortField_Date = 6;
 }
 
 // 排序方向
@@ -43,7 +46,7 @@ enum SortDir {
 message C2S {
     optional int32 holdingType = 1;         // ArkHoldingType, 默认持仓
     optional int32 cycleType = 2;           // CycleType, 默认近1天(holdingType=持仓时忽略)
-    optional int32 sortField = 3;           // SortField
+    optional int32 sortField = 3;           // SortField, 默认按持仓数量降序
     optional int32 sortDir = 4;             // SortDir
     optional int32 count = 5;               // 条数 [1,200], 默认20
     optional string page = 6;               // 翻页游标, 首次不传

@@ -14,6 +14,7 @@ type Options struct {
 	PublicKey   []byte
 	RecvNotify  bool
 	ResChanSize int
+	Token       string
 }
 
 // NewOptions creates options with defaults.
@@ -74,5 +75,12 @@ func WithRecvNotify(recvNotify bool) Option {
 func WithResChanSize(size int) Option {
 	return func(o *Options) {
 		o.ResChanSize = size
+	}
+}
+
+// WithToken sets connection authentication token.
+func WithToken(token string) Option {
+	return func(o *Options) {
+		o.Token = token
 	}
 }

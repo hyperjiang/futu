@@ -16,7 +16,9 @@ enum HeatMapPlateType
 //排序字段
 enum SortField
 {
-	SortField_Unknow = 0;
+	option allow_alias = true;
+	SortField_Unknown = 0;
+	SortField_Unknow = 0;  //旧拼写保留兼容
 	SortField_ChangeRate = 1; //涨跌幅
 	SortField_MarketVal = 2; //市值
 	SortField_Turnover = 3; //成交额

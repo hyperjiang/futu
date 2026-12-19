@@ -26,6 +26,7 @@ type C2S struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ComboLegList  []*qotcommon.ComboLeg  `protobuf:"bytes,1,rep,name=comboLegList" json:"comboLegList,omitempty"` // 腿列表（用户组合的合约 + 方向）
 	Mvc           *string                `protobuf:"bytes,2,req,name=mvc" json:"mvc,omitempty"`                   // MVC 标的，格式 exchange.origin_symbol（从 combo 列表接口透传）
+	Qty           *float64               `protobuf:"fixed64,3,opt,name=qty" json:"qty,omitempty"`                 // 基础数量；实际数量 = qty * 各腿 qtyRatio（EC 各腿 qtyRatio 须一致），未填按 1 处理
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -72,6 +73,13 @@ func (x *C2S) GetMvc() string {
 		return *x.Mvc
 	}
 	return ""
+}
+
+func (x *C2S) GetQty() float64 {
+	if x != nil && x.Qty != nil {
+		return *x.Qty
+	}
+	return 0
 }
 
 type S2C struct {
@@ -271,10 +279,11 @@ var File_Qot_GetEventContractComboRfq_proto protoreflect.FileDescriptor
 
 const file_Qot_GetEventContractComboRfq_proto_rawDesc = "" +
 	"\n" +
-	"\"Qot_GetEventContractComboRfq.proto\x12\x1cQot_GetEventContractComboRfq\x1a\x10Qot_Common.proto\"Q\n" +
+	"\"Qot_GetEventContractComboRfq.proto\x12\x1cQot_GetEventContractComboRfq\x1a\x10Qot_Common.proto\"c\n" +
 	"\x03C2S\x128\n" +
 	"\fcomboLegList\x18\x01 \x03(\v2\x14.Qot_Common.ComboLegR\fcomboLegList\x12\x10\n" +
-	"\x03mvc\x18\x02 \x02(\tR\x03mvc\"\xb3\x01\n" +
+	"\x03mvc\x18\x02 \x02(\tR\x03mvc\x12\x10\n" +
+	"\x03qty\x18\x03 \x01(\x01R\x03qty\"\xb3\x01\n" +
 	"\x03S2C\x128\n" +
 	"\fcomboLegList\x18\x01 \x03(\v2\x14.Qot_Common.ComboLegR\fcomboLegList\x12\x1a\n" +
 	"\bbidPrice\x18\x02 \x01(\x01R\bbidPrice\x12\x1a\n" +

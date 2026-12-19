@@ -158,33 +158,35 @@ func (CycleType) EnumDescriptor() ([]byte, []int) {
 type SortField int32
 
 const (
-	SortField_SortField_Unknown      SortField = 0 // 默认(持仓数量)
-	SortField_SortField_Shares       SortField = 1 // 持仓数量
-	SortField_SortField_WeightChange SortField = 2 // 占比变动
-	SortField_SortField_SharesChange SortField = 3 // 持仓变动
-	SortField_SortField_MarketValue  SortField = 4 // 市值
-	SortField_SortField_Weight       SortField = 5 // ETF占比
-	SortField_SortField_Date         SortField = 6 // 日期
+	SortField_SortField_Shares       SortField = 0 // 持仓数量(默认)
+	SortField_SortField_WeightChange SortField = 1 // 占比变动
+	SortField_SortField_SharesChange SortField = 2 // 持仓变动
+	SortField_SortField_MarketValue  SortField = 3 // 市值
+	SortField_SortField_Weight       SortField = 4 // ETF占比
+	//旧名保留兼容：等同 SortField_Shares，服务端按持仓数量处理
+	SortField_SortField_Unknown SortField = 0
+	//旧名保留兼容：协议中已无对应排序，服务端按默认处理
+	SortField_SortField_Date SortField = 6
 )
 
 // Enum value maps for SortField.
 var (
 	SortField_name = map[int32]string{
-		0: "SortField_Unknown",
-		1: "SortField_Shares",
-		2: "SortField_WeightChange",
-		3: "SortField_SharesChange",
-		4: "SortField_MarketValue",
-		5: "SortField_Weight",
+		0: "SortField_Shares",
+		1: "SortField_WeightChange",
+		2: "SortField_SharesChange",
+		3: "SortField_MarketValue",
+		4: "SortField_Weight",
+		// Duplicate value: 0: "SortField_Unknown",
 		6: "SortField_Date",
 	}
 	SortField_value = map[string]int32{
+		"SortField_Shares":       0,
+		"SortField_WeightChange": 1,
+		"SortField_SharesChange": 2,
+		"SortField_MarketValue":  3,
+		"SortField_Weight":       4,
 		"SortField_Unknown":      0,
-		"SortField_Shares":       1,
-		"SortField_WeightChange": 2,
-		"SortField_SharesChange": 3,
-		"SortField_MarketValue":  4,
-		"SortField_Weight":       5,
 		"SortField_Date":         6,
 	}
 )
@@ -287,7 +289,7 @@ type C2S struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	HoldingType   *int32                 `protobuf:"varint,1,opt,name=holdingType" json:"holdingType,omitempty"` // ArkHoldingType, 默认持仓
 	CycleType     *int32                 `protobuf:"varint,2,opt,name=cycleType" json:"cycleType,omitempty"`     // CycleType, 默认近1天(holdingType=持仓时忽略)
-	SortField     *int32                 `protobuf:"varint,3,opt,name=sortField" json:"sortField,omitempty"`     // SortField
+	SortField     *int32                 `protobuf:"varint,3,opt,name=sortField" json:"sortField,omitempty"`     // SortField, 默认按持仓数量降序
 	SortDir       *int32                 `protobuf:"varint,4,opt,name=sortDir" json:"sortDir,omitempty"`         // SortDir
 	Count         *int32                 `protobuf:"varint,5,opt,name=count" json:"count,omitempty"`             // 条数 [1,200], 默认20
 	Page          *string                `protobuf:"bytes,6,opt,name=page" json:"page,omitempty"`                // 翻页游标, 首次不传
@@ -679,15 +681,15 @@ const file_Qot_GetArkFundHolding_proto_rawDesc = "" +
 	"\x0eCycleType_5Day\x10\x01\x12\x13\n" +
 	"\x0fCycleType_10Day\x10\x02\x12\x13\n" +
 	"\x0fCycleType_30Day\x10\x03\x12\x13\n" +
-	"\x0fCycleType_60Day\x10\x04*\xb5\x01\n" +
-	"\tSortField\x12\x15\n" +
-	"\x11SortField_Unknown\x10\x00\x12\x14\n" +
-	"\x10SortField_Shares\x10\x01\x12\x1a\n" +
-	"\x16SortField_WeightChange\x10\x02\x12\x1a\n" +
-	"\x16SortField_SharesChange\x10\x03\x12\x19\n" +
-	"\x15SortField_MarketValue\x10\x04\x12\x14\n" +
-	"\x10SortField_Weight\x10\x05\x12\x12\n" +
-	"\x0eSortField_Date\x10\x06*8\n" +
+	"\x0fCycleType_60Day\x10\x04*\xb9\x01\n" +
+	"\tSortField\x12\x14\n" +
+	"\x10SortField_Shares\x10\x00\x12\x1a\n" +
+	"\x16SortField_WeightChange\x10\x01\x12\x1a\n" +
+	"\x16SortField_SharesChange\x10\x02\x12\x19\n" +
+	"\x15SortField_MarketValue\x10\x03\x12\x14\n" +
+	"\x10SortField_Weight\x10\x04\x12\x15\n" +
+	"\x11SortField_Unknown\x10\x00\x12\x12\n" +
+	"\x0eSortField_Date\x10\x06\x1a\x02\x10\x01*8\n" +
 	"\aSortDir\x12\x16\n" +
 	"\x12SortDir_Descending\x10\x00\x12\x15\n" +
 	"\x11SortDir_Ascending\x10\x01BI\n" +

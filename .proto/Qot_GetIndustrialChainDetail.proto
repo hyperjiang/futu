@@ -8,9 +8,11 @@ message C2S {
 }
 
 message IndustrialChainNode {
-    optional int64 layerSth = 1;            // 节点层级(从1开始)
-    optional string name = 2;               // 节点名称
-    optional int64 plateId = 3;             // 关联板块ID(可选)
+    optional int64 nodeId = 1;              // 节点ID
+    optional int64 parentNodeId = 2;        // 父节点ID (根节点为0)
+    optional int64 layerSth = 3;            // 节点层级(从1开始)
+    optional string name = 4;               // 节点名称
+    optional int64 plateId = 5;             // 关联板块ID(可选)
 }
 
 message InformationLink {

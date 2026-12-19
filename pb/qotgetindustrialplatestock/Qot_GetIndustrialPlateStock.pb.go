@@ -144,7 +144,7 @@ type C2S struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ChainId       *int64                 `protobuf:"varint,1,opt,name=chainId" json:"chainId,omitempty"`       //产业链ID (与plateId二选一，plateId优先)
 	PlateId       *int64                 `protobuf:"varint,2,opt,name=plateId" json:"plateId,omitempty"`       //产业板块ID (优先使用)
-	MarketList    []int32                `protobuf:"varint,3,rep,name=marketList" json:"marketList,omitempty"` //Qot_Common.QotMarket 市场筛选(支持HK/US/CN/JP/SG/MY，不传默认全部)
+	MarketList    []int32                `protobuf:"varint,3,rep,name=marketList" json:"marketList,omitempty"` //Qot_Common.QotMarket 市场筛选(支持HK/US/SH/SZ/JP/SG/MY，任选SH或SZ均筛沪深合并市场，不传默认全部)
 	SortField     *int32                 `protobuf:"varint,4,opt,name=sortField" json:"sortField,omitempty"`   //SortField，排序字段，默认MarketVal(市值)
 	Ascend        *bool                  `protobuf:"varint,5,opt,name=ascend" json:"ascend,omitempty"`         //升序true/降序false，默认false(降序)
 	Count         *int32                 `protobuf:"varint,6,opt,name=count" json:"count,omitempty"`           //每页数量 [1,200], 默认50

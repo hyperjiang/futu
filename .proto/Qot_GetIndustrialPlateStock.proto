@@ -24,7 +24,7 @@ message C2S
 {
     optional int64 chainId = 1;        //产业链ID (与plateId二选一，plateId优先)
     optional int64 plateId = 2;        //产业板块ID (优先使用)
-    repeated int32 marketList = 3;     //Qot_Common.QotMarket 市场筛选(支持HK/US/CN/JP/SG/MY，不传默认全部)
+    repeated int32 marketList = 3;     //Qot_Common.QotMarket 市场筛选(支持HK/US/SH/SZ/JP/SG/MY，任选SH或SZ均筛沪深合并市场，不传默认全部)
     optional int32 sortField = 4;      //SortField，排序字段，默认MarketVal(市值)
     optional bool ascend = 5;          //升序true/降序false，默认false(降序)
     optional int32 count = 6;          //每页数量 [1,200], 默认50

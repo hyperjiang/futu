@@ -181,7 +181,7 @@ type C2S struct {
 	SortField     *int32                 `protobuf:"varint,2,opt,name=sortField" json:"sortField,omitempty"` // ShortSellingSortField, 排序字段, 默认卖空变化量
 	SortDir       *int32                 `protobuf:"varint,3,opt,name=sortDir" json:"sortDir,omitempty"`     // SortDir, 排序方向, 默认降序
 	Offset        *int32                 `protobuf:"varint,4,opt,name=offset" json:"offset,omitempty"`       // 起始位置, 默认0
-	Count         *int32                 `protobuf:"varint,5,opt,name=count" json:"count,omitempty"`         // 返回数量 [1,200], 默认50
+	Count         *int32                 `protobuf:"varint,5,opt,name=count" json:"count,omitempty"`         // 返回数量 [1,35], 默认10
 	PlateList     []*qotcommon.Security  `protobuf:"bytes,6,rep,name=plateList" json:"plateList,omitempty"`  // 行业板块列表, 空=全部
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

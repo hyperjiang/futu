@@ -28,7 +28,7 @@ message C2S {
     required Qot_Common.Security security = 1;              // 合约标的（单只，必填，contract_id）
     optional Qot_Common.EC_KlineSource klineSource = 2;    // K线来源（None/OrderBookYes），优先级高于 preSide
     optional Common.PredSide preSide = 3;  // 方向（klineSource=None 时必传 YES/NO）
-    optional Qot_Common.KLType ktype = 4;                 // K线类型，复用通用 KLType（仅支持 KLType_1Min/KLType_60Min/KLType_Day，其余报错）
+    optional Qot_Common.KLType ktype = 4;                 // K线类型，复用通用 KLType（仅支持 KLType_1Min/KLType_5Min/KLType_60Min/KLType_Day，其余报错）
     optional int32 maxCount = 5;                            // 最大返回条数（上限1000）
 }
 

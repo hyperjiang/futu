@@ -182,7 +182,7 @@ type C2S struct {
 	Security      *qotcommon.Security       `protobuf:"bytes,1,req,name=security" json:"security,omitempty"`                                       // 合约标的（单只，必填，contract_id）
 	KlineSource   *qotcommon.EC_KlineSource `protobuf:"varint,2,opt,name=klineSource,enum=Qot_Common.EC_KlineSource" json:"klineSource,omitempty"` // K线来源（None/OrderBookYes），优先级高于 preSide
 	PreSide       *common.PredSide          `protobuf:"varint,3,opt,name=preSide,enum=Common.PredSide" json:"preSide,omitempty"`                   // 方向（klineSource=None 时必传 YES/NO）
-	Ktype         *qotcommon.KLType         `protobuf:"varint,4,opt,name=ktype,enum=Qot_Common.KLType" json:"ktype,omitempty"`                     // K线类型，复用通用 KLType（仅支持 KLType_1Min/KLType_60Min/KLType_Day，其余报错）
+	Ktype         *qotcommon.KLType         `protobuf:"varint,4,opt,name=ktype,enum=Qot_Common.KLType" json:"ktype,omitempty"`                     // K线类型，复用通用 KLType（仅支持 KLType_1Min/KLType_5Min/KLType_60Min/KLType_Day，其余报错）
 	MaxCount      *int32                    `protobuf:"varint,5,opt,name=maxCount" json:"maxCount,omitempty"`                                      // 最大返回条数（上限1000）
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

@@ -23,7 +23,8 @@ enum UnderlyingIndicatorType
     UnderlyingIndicatorType_Unknown = 0; // 未知
     // 标的基本信息
     UnderlyingIndicatorType_StockList = 101; // 【确切值】指定标的范围(股票ID列表)
-    // ⚠️ 不支持: 后端 option_screener_svc 未实装, 传入会被 OpenD 入口拦截并返回错误
+    // ⚠️ 已废弃: 后端 option_screener_svc 未实装。作 filter/sort 会被入口拒绝并报错,
+    //    作 retrieve 会被静默忽略(不报错, 也不返回板块数据)
     UnderlyingIndicatorType_Plate = 103 ; // 【已废弃】指定板块, 后端不支持
     UnderlyingIndicatorType_IndexList = 106; // 【确切值】指定指数类型
     // 标的期权统计
@@ -126,7 +127,7 @@ message UnderlyingIndicator
 {
     required int32 indicatorType = 1; // UnderlyingIndicatorType
     optional IndicatorValue indicatorValue = 2; // 筛选条件
-    repeated OptionPlate plateList = 4; // 板块列表, 仅PLATE(103)类型使用
+    repeated OptionPlate plateList = 4; // 板块列表, 随 PLATE(103) 一并废弃, 后端不再支持
 }
 
 // 期权筛选条件

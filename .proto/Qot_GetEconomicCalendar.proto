@@ -25,7 +25,7 @@ message EconomicCalendarItem {
 message C2S {
     required string beginDate = 1;      // 开始日期，格式"yyyy-MM-dd"，按本机系统时区解释
     optional string endDate = 2;        // 结束日期，格式"yyyy-MM-dd"，不传则仅查beginDate当天
-    repeated int32 marketList = 3;      // Qot_Common.QotMarket，市场筛选(多选，支持HK/US/CNSH/SG/JP/AU/MY/CA)
+    repeated int32 marketList = 3;      // Qot_Common.QotMarket，市场筛选(多选，支持HK/US/CNSH/CNSZ/SG/JP/AU/MY/CA；HK/CNSH/CNSZ 均按国家维度筛选)
     optional int32 importance = 4;      // Importance，事件重要性筛选，默认All
     optional int32 count = 5;           // 每页数量，默认50，最大100
     optional string nextPage = 6;       // 翻页标记，首次不传，后续带上S2C返回的nextPage

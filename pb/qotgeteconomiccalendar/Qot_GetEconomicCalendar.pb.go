@@ -181,7 +181,7 @@ type C2S struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	BeginDate     *string                `protobuf:"bytes,1,req,name=beginDate" json:"beginDate,omitempty"`    // 开始日期，格式"yyyy-MM-dd"，按本机系统时区解释
 	EndDate       *string                `protobuf:"bytes,2,opt,name=endDate" json:"endDate,omitempty"`        // 结束日期，格式"yyyy-MM-dd"，不传则仅查beginDate当天
-	MarketList    []int32                `protobuf:"varint,3,rep,name=marketList" json:"marketList,omitempty"` // Qot_Common.QotMarket，市场筛选(多选，支持HK/US/CNSH/SG/JP/AU/MY/CA)
+	MarketList    []int32                `protobuf:"varint,3,rep,name=marketList" json:"marketList,omitempty"` // Qot_Common.QotMarket，市场筛选(多选，支持HK/US/CNSH/CNSZ/SG/JP/AU/MY/CA；HK/CNSH/CNSZ 均按国家维度筛选)
 	Importance    *int32                 `protobuf:"varint,4,opt,name=importance" json:"importance,omitempty"` // Importance，事件重要性筛选，默认All
 	Count         *int32                 `protobuf:"varint,5,opt,name=count" json:"count,omitempty"`           // 每页数量，默认50，最大100
 	NextPage      *string                `protobuf:"bytes,6,opt,name=nextPage" json:"nextPage,omitempty"`      // 翻页标记，首次不传，后续带上S2C返回的nextPage

@@ -8,6 +8,7 @@ import "Qot_Common.proto";
 message C2S {
     repeated Qot_Common.ComboLeg comboLegList = 1; // 腿列表（用户组合的合约 + 方向）
     required string mvc = 2;                      // MVC 标的，格式 exchange.origin_symbol（从 combo 列表接口透传）
+    optional double qty = 3;                      // 基础数量；实际数量 = qty * 各腿 qtyRatio（EC 各腿 qtyRatio 须一致），未填按 1 处理
 }
 
 message S2C {

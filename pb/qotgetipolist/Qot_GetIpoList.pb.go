@@ -26,7 +26,7 @@ const (
 // Ipo基本数据
 type BasicIpoData struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Security      *qotcommon.Security    `protobuf:"bytes,1,req,name=security" json:"security,omitempty"`             // Qot_Common::QotMarket 股票市场，支持港股、美股和 A股。其中，A 股整体返回，不区分沪股和深股。
+	Security      *qotcommon.Security    `protobuf:"bytes,1,req,name=security" json:"security,omitempty"`             // Qot_Common::QotMarket 该条证券所属市场，按证券实际上市地取值，可能是港股、美股、沪市A股、深市A股、新加坡、日本或马来西亚。
 	Name          *string                `protobuf:"bytes,2,req,name=name" json:"name,omitempty"`                     // 股票名称
 	ListTime      *string                `protobuf:"bytes,3,opt,name=listTime" json:"listTime,omitempty"`             // 上市日期字符串
 	ListTimestamp *float64               `protobuf:"fixed64,4,opt,name=listTimestamp" json:"listTimestamp,omitempty"` // 上市日期时间戳
@@ -1182,7 +1182,7 @@ func (x *IpoData) GetJpExData() *JPIpoExData {
 
 type C2S struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Market        *int32                 `protobuf:"varint,1,req,name=market" json:"market,omitempty"`  // Qot_Common::QotMarket股票市场，支持沪股和深股，且沪股和深股不做区分都代表A股市场。
+	Market        *int32                 `protobuf:"varint,1,req,name=market" json:"market,omitempty"`  // Qot_Common::QotMarket股票市场，支持HK/US/SH/SZ/SG/JP/MY；沪股和深股不做区分，任一值都查询沪深合并的A股列表。
 	Header        *qotcommon.QotHeader   `protobuf:"bytes,100,opt,name=header" json:"header,omitempty"` //行情公共参数头
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
